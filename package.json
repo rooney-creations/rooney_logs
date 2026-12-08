@@ -1,0 +1,14 @@
+{
+  "name": "rooney_logs",
+  "version": "1.0.0",
+  "description": "High-Performance FXServer Discord Logging Suite optimized for 1000+ player servers",
+  "main": "bot/index.js",
+  "scripts": {
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "author": "Rooney",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "JokeDevil/discord.js#cfx/13.x"
+  }
+}

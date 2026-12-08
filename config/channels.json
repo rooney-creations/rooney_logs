@@ -1,0 +1,101 @@
+{
+  "newInstall": false,
+  "all": {
+    "channelId": "",
+    "color": "#5865F2",
+    "embed": true
+  },
+  "system": {
+    "channelId": "",
+    "icon": "🧾",
+    "color": "#99AAB5",
+    "embed": true
+  },
+  "imageStore": {
+    "channelId": "",
+    "webhookID": "",
+    "webhookToken": ""
+  },
+  "chat": {
+    "channelId": "",
+    "icon": "💬",
+    "color": "#57F287",
+    "logHistory": true,
+    "embed": true
+  },
+  "join": {
+    "channelId": "",
+    "icon": "📥",
+    "color": "#3AF241",
+    "logHistory": true,
+    "embed": true
+  },
+  "leave": {
+    "channelId": "",
+    "icon": "📤",
+    "color": "#F23A3A",
+    "logHistory": true,
+    "embed": true
+  },
+  "death": {
+    "channelId": "",
+    "icon": "💀",
+    "color": "#ED4245",
+    "logHistory": true,
+    "embed": true
+  },
+  "shooting": {
+    "channelId": "",
+    "icon": "🔫",
+    "color": "#3498DB",
+    "logHistory": false,
+    "embed": true
+  },
+  "resource": {
+    "channelId": "",
+    "icon": "🔧",
+    "color": "#FEE75C",
+    "logHistory": true,
+    "embed": true
+  },
+  "nameChange": {
+    "channelId": "",
+    "icon": "💠",
+    "color": "#1ABC9C",
+    "logHistory": true,
+    "embed": true
+  },
+  "explosion": {
+    "channelId": "",
+    "icon": "🧨",
+    "color": "#E67E22",
+    "logHistory": true,
+    "embed": true
+  },
+  "permission": {
+    "channelId": "",
+    "icon": "🔒",
+    "color": "#9B59B6",
+    "logHistory": true,
+    "embed": true
+  },
+  "screenshot": {
+    "channelId": "",
+    "icon": "📸",
+    "color": "#99AAB5",
+    "logHistory": false,
+    "embed": true
+  },
+  "txAdmin": {
+    "channelId": "",
+    "icon": "💻",
+    "color": "#FFFFFF",
+    "embed": true
+  },
+  "damage": {
+    "channelId": "",
+    "icon": "🩸",
+    "color": "#E74C3C",
+    "embed": true
+  }
+}
