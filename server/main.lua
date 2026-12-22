@@ -123,7 +123,7 @@ AddEventHandler('playerJoining', function(newID, oldID)
             :gsub('{new_name}', currentName)
 
         for _, playerId in ipairs(GetPlayers()) do
-            if IsPlayerAceAllowed(playerId, Config.nameChangePerms or 'rooney.staff') then
+            if Bridge.HasPermission(tonumber(playerId), Config.NameChangePerms or 'rooney.staff') then
                 TriggerClientEvent('chat:addMessage', playerId, {
                     template = '<div style="background-color: rgba(30, 30, 35, 0.9); text-align: center; border-radius: 0.5vh; padding: 0.7vh; font-size: 1.5vh;"><b>[Name Change]</b> {0}</div>',
                     args = { gameMsg }

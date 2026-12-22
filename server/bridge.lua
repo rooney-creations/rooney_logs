@@ -17,6 +17,8 @@ local function detectFramework()
     elseif GetResourceState('es_extended') == 'started' then
         Bridge.Framework = 'esx'
         ESX = exports['es_extended']:getSharedObject()
+    elseif GetResourceState('ox_core') == 'started' then
+        Bridge.Framework = 'ox'
     else
         Bridge.Framework = 'standalone'
     end
@@ -120,9 +122,59 @@ function Bridge.GetPlayerCharInfo(src)
                 job = xPlayer.getJob and xPlayer.getJob().name or 'unemployed'
             }
         end
+    elseif Bridge.Framework == 'ox' then
+        local ok, player = pcall(function() return exports.ox_core:GetPlayer(src) end)
+        if ok and player then
+            return {
+                citizenId = player.charId or player.stateId or tostring(src),
+                charName = (player.firstName and player.lastName) and (player.firstName .. ' ' .. player.lastName) or GetPlayerName(src),
+                job = player.activeGroup or 'unemployed'
+            }
+        end
     end
     return nil
 end
+
+function Bridge.HasPermission(src, acePerm)
+    if not src or src == 0 then return true end
+    local perm = acePerm or 'rooney.staff'
+
+    -- 1. Standard ACE check (works for standalone, ox_core, Qbox, QBCore, ESX)
+    if IsPlayerAceAllowed(src, perm) then
+        return true
+    end
+
+    -- 2. Framework-native staff/admin checks
+    if Bridge.Framework == 'qbx' then
+        if IsPlayerAceAllowed(src, 'admin') or IsPlayerAceAllowed(src, 'god') or IsPlayerAceAllowed(src, 'mod') then
+            return true
+        end
+    elseif Bridge.Framework == 'qb' and QBCore then
+        if QBCore.Functions.HasPermission(src, 'god') or QBCore.Functions.HasPermission(src, 'admin') or QBCore.Functions.HasPermission(src, 'mod') then
+            return true
+        end
+    elseif Bridge.Framework == 'esx' and ESX then
+        local xPlayer = ESX.GetPlayerFromId(src)
+        if xPlayer and xPlayer.getGroup then
+            local grp = xPlayer.getGroup()
+            if grp == 'superadmin' or grp == 'admin' or grp == 'mod' then
+                return true
+            end
+        end
+    elseif Bridge.Framework == 'ox' then
+        local ok, player = pcall(function() return exports.ox_core:GetPlayer(src) end)
+        if ok and player and player.getGroup then
+            local grp = player:getGroup({ 'admin', 'mod', 'staff' })
+            if grp then return true end
+        end
+    end
+
+    return false
+end
+
+exports('hasPermission', function(src, acePerm)
+    return Bridge.HasPermission(src, acePerm)
+end)
 
 exports('getPlayerCharInfo', function(src)
     return Bridge.GetPlayerCharInfo(src)

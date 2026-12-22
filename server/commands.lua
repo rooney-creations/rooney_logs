@@ -1,6 +1,6 @@
 RegisterCommand('screenshot', function(source, args)
     local src = source
-    if src ~= 0 and not IsPlayerAceAllowed(src, Config.screenshotPerms or 'rooney.staff') then
+    if src ~= 0 and not Bridge.HasPermission(src, Config.ScreenshotPerms or 'rooney.staff') then
         TriggerClientEvent('chat:addMessage', src, {
             args = { '^1[rooney_logs]', 'You do not have permission to use this command.' }
         })
