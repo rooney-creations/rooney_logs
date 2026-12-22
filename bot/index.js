@@ -57,8 +57,8 @@ const client = new Client({
     partials: ['CHANNEL']
 });
 
-client.config = config;
-client.channelsConfig = channels;
+client.config = {};
+client.channelsConfig = {};
 
 
 
@@ -95,15 +95,3 @@ on('rooney_logs:bot:sendLog', (payload) => {
 process.on('unhandledRejection', (err) => {
     console.error('[rooney_logs] Unhandled rejection:', err);
 });
-
-if (config.maxListeners) {
-    process.setMaxListeners(config.maxListeners);
-}
-
-if (config.token && config.token.trim() !== '') {
-    client.login(config.token).catch(err => {
-        console.error('[rooney_logs] Discord login failed:', err.message);
-    });
-} else {
-    console.warn('[rooney_logs] No Discord bot token configured in config/config.json.');
-}
